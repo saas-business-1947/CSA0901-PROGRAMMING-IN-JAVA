@@ -1,0 +1,5 @@
+Seen first: Ravi
+SMS to 9000000001: please come to room 2
+CALL 9000000002 (relative): please come to room 2
+Due 150.00, settled: false
+Due 0.00, settled: true
