@@ -1,0 +1,11 @@
+--- Parent-type array, base fee 250.00 ---
+P101 WalkInPatient: fee 250.00, fee with lab charge 370.00
+P102 AppointmentPatient: fee 200.00, fee with lab charge 320.00
+P103 EmergencyPatient: fee 450.00, fee with lab charge 570.00
+
+--- equals and hashCode ---
+same object (==)       : false
+same patient (equals)  : true
+hash codes match       : true
+second P101 added      : false
+patients in register   : 1
