@@ -16,3 +16,13 @@
 09:00 15 |
    -> no slot available
 
+--- (b) Next patient ---
+call token 7  priority 130  EMERGENCY age 70
+call token 8  priority 130  EMERGENCY age 33
+call token 4  priority 120  EMERGENCY age 25
+call token 5  priority  30  APPOINTMENT age 60
+call token 3  priority  20  WALKIN age 64
+call token 2  priority  10  APPOINTMENT age 41
+call token 1  priority   0  WALKIN age 30
+call token 6  priority   0  WALKIN age 59
+nobody is waiting
