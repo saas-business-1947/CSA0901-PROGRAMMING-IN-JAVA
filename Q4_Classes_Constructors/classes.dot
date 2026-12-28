@@ -1,0 +1,12 @@
+digraph G { graph [fontname="Helvetica", rankdir=BT, nodesep=0.35, ranksep=0.55, dpi=200]; node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor=white]; edge [fontname="Helvetica", fontsize=9]; rankdir=TB; nodesep=0.7; ranksep=0.6;
+Patient [label="{Patient|- id : String\l- name : String\l- age : int\l- phone : String\l|~ Patient(id, name, age, phone)\l~ Patient(id, name, age)\l~ setAge(int)\l}"];
+EmergencyPatient [label="{EmergencyPatient|- severity : int\l|~ EmergencyPatient(id, name, age, severity)\l}"];
+Doctor [label="{Doctor|~ DEFAULT_FEE : BigDecimal \{static\}\l- id, name, specialisation : String\l- fee : BigDecimal\l|~ Doctor(id, name, specialisation, fee)\l~ Doctor(id, name)\l}"];
+Appointment [label="{Appointment|- patient : Patient\l- doctor : Doctor\l- start : LocalDateTime\l|~ Appointment(patient, doctor, start)\l}"];
+Bill [label="{Bill|- number : int\l- patient : Patient\l- amount, paid : BigDecimal\l|~ Bill(number, patient, amount)\l~ Bill(number, appointment)\l~ pay(BigDecimal)\l~ getDue() : BigDecimal\l}"];
+Appointment -> Patient [weight=2, arrowhead=vee, taillabel="0..*", headlabel="1", labeldistance=1.8];
+Appointment -> Doctor [arrowhead=vee, taillabel="0..*", headlabel="1", labeldistance=1.8];
+Bill -> Patient [arrowhead=vee, taillabel="0..*", headlabel="1", labeldistance=1.8];
+Bill -> Appointment [arrowhead=vee, style=dashed, label="uses in\nconstructor"];
+Patient -> EmergencyPatient [dir=back, arrowtail=empty, arrowsize=1.3];
+}
