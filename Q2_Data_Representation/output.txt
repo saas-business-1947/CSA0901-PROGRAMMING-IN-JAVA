@@ -1,0 +1,31 @@
+--- Validation and type conversion ---
+P101,Meena Sundaram,34,2027-01-04T09:30,250.00,PENDING
+   -> OK: age=34, when=2027-01-04T09:30, fee=250.00, status=PENDING
+P102,Kasim Rahman,67,2027-01-04T10:00,300.00,PAID
+   -> OK: age=67, when=2027-01-04T10:00, fee=300.00, status=PAID
+P103,Divya Prakash,thirty,2027-01-04T10:15,250.00,PENDING
+   -> REJECTED: not a number (For input string: "thirty")
+,Joseph Raj,45,2027-01-04T11:00,250.00,PENDING
+   -> REJECTED: patient ID is blank
+P105,Lakshmi Narayanan,150,2027-01-04T11:15,300.00,PENDING
+   -> REJECTED: age 150 is outside 0-120
+P106,Arun Selvam,28,2027-01-04T11:30,-50.00,PENDING
+   -> REJECTED: fee -50.00 is negative
+P107,Fathima Beevi,60,2027-02-30T09:00,250.00,PENDING
+   -> REJECTED: not a valid date/time (2027-02-30T09:00)
+P108,Ravi Shankar,52,2027-01-04T12:00,250.00,FREE
+   -> REJECTED: unknown payment status FREE
+
+--- Jagged arrays ---
+D01 Dr. Anitha (General): 6 slots, 3 free, 4 waiting
+D02 Dr. Vikram (Paediatrics): 3 slots, 1 free, 0 waiting
+D03 Dr. Susan (Cardiology): 4 slots, 2 free, 2 waiting
+
+--- Precision: 1000 fees of 250.10 ---
+double     : 250100.00000000402
+BigDecimal : 250100.00
+
+--- Overflow: token number built as yyyyMMdd followed by a 3-digit sequence ---
+int        : -1204732473
+long       : 20270104007
+int limit  : 2147483647
