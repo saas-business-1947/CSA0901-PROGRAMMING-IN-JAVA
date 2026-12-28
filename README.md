@@ -8,7 +8,10 @@
 | Work | Assignment 1, CO1 |
 | Java version | Developed on OpenJDK 21. Compiles for Java 11 and above. No external libraries |
 
-The full report is in `report/`.
+## Assignment document
+
+- [Assignment1_Report_192365040.docx](Assignment1_Report_192365040.docx) (Word)
+- [Assignment1_Report_192365040.pdf](Assignment1_Report_192365040.pdf) (opens in the browser)
 
 ## Folders and results
 
