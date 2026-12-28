@@ -1,6 +1,7 @@
 ALGORITHM AllocateNextSlot
 INPUT  : slotTimes[0..n-1]  - start times of the doctor's slots, ascending
          booked[0..n-1]     - TRUE when the slot at the same index is taken
+         slotMinutes        - length of one slot
          earliest           - earliest time the patient can attend
          lunchStart, lunchEnd
 OUTPUT : index of the allocated slot, or -1 when no slot is available
@@ -13,8 +14,8 @@ BEGIN
  5.      IF slotTimes[i] < earliest THEN
  6.          CONTINUE                           // too early for this patient
  7.      END IF
- 8.      IF slotTimes[i] >= lunchStart AND slotTimes[i] < lunchEnd THEN
- 9.          CONTINUE                           // centre closed for lunch
+ 8.      IF slotTimes[i] < lunchEnd AND slotTimes[i] + slotMinutes > lunchStart THEN
+ 9.          CONTINUE                           // slot would run into lunch
 10.      END IF
 11.      IF booked[i] = FALSE THEN
 12.          booked[i] <- TRUE

@@ -10,12 +10,13 @@ public class SlotAndQueue {
     static final LocalTime LUNCH_END = LocalTime.of(14, 0);
     static final int MAX_PRIORITY = 130;
 
-    static int allocateNextSlot(LocalTime[] slotTimes, boolean[] booked, LocalTime earliest) {
+    static int allocateNextSlot(LocalTime[] slotTimes, boolean[] booked,
+                                int slotMinutes, LocalTime earliest) {
         for (int i = 0; i < slotTimes.length; i++) {
             if (slotTimes[i].isBefore(earliest)) {
                 continue;
             }
-            if (!slotTimes[i].isBefore(LUNCH_START) && slotTimes[i].isBefore(LUNCH_END)) {
+            if (slotTimes[i].isBefore(LUNCH_END) && slotTimes[i].plusMinutes(slotMinutes).isAfter(LUNCH_START)) {
                 continue;
             }
             if (!booked[i]) {
@@ -77,7 +78,9 @@ public class SlotAndQueue {
 
     static void runSlotCase(String line) {
         String[] parts = line.split("\\|");
-        LocalTime earliest = LocalTime.parse(parts[0].trim());
+        String[] request = parts[0].trim().split(" ");
+        LocalTime earliest = LocalTime.parse(request[0]);
+        int slotMinutes = Integer.parseInt(request[1]);
         String slotText = parts.length > 1 ? parts[1].trim() : "";
         String[] items = slotText.isEmpty() ? new String[0] : slotText.split(" +");
         LocalTime[] times = new LocalTime[items.length];
@@ -86,7 +89,7 @@ public class SlotAndQueue {
             times[i] = LocalTime.parse(items[i].substring(0, 5));
             booked[i] = items[i].endsWith("B");
         }
-        int index = allocateNextSlot(times, booked, earliest);
+        int index = allocateNextSlot(times, booked, slotMinutes, earliest);
         System.out.println(line + "\n   -> " + (index == -1 ? "no slot available" : "allocated " + times[index]));
     }
 
