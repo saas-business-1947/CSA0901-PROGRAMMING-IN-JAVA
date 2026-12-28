@@ -1,0 +1,9 @@
+# category age severity   (tokens are numbered from 1 in this order)
+WALKIN 30 0
+APPOINTMENT 41 0
+WALKIN 64 0
+EMERGENCY 25 2
+APPOINTMENT 60 0
+WALKIN 59 0
+EMERGENCY 70 3
+EMERGENCY 33 3
