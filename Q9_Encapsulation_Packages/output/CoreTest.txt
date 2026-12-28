@@ -1,0 +1,46 @@
+P1   | age 0 accepted (lower boundary)                      | 0                                      | 0                                      | PASS
+P2   | age 120 accepted (upper boundary)                    | 120                                    | 120                                    | PASS
+P3   | age -1                                               | rejected: outside 0-120                | rejected: outside 0-120                | PASS
+P4   | age 121                                              | rejected: outside 0-120                | rejected: outside 0-120                | PASS
+P5   | blank patient ID                                     | rejected: Patient ID is blank          | rejected: Patient ID is blank          | PASS
+P6   | phone with 9 digits                                  | rejected: not a 10-digit number        | rejected: not a 10-digit number        | PASS
+P7   | age 59 is not a senior                               | 0                                      | 0                                      | PASS
+P8   | age 60 is a senior                                   | 20                                     | 20                                     | PASS
+P9   | setAge(200) on a valid patient                       | rejected: outside 0-120                | rejected: outside 0-120                | PASS
+P10  | age unchanged after the rejected update              | 30                                     | 30                                     | PASS
+P11  | same patient ID registered twice                     | rejected: already registered           | rejected: already registered           | PASS
+A1   | doctor with a negative fee                           | rejected: is not allowed               | rejected: is not allowed               | PASS
+A2   | editing the returned slot array has no effect        | 09:00                                  | 09:00                                  | PASS
+A3   | first slot booked                                    | BOOKED                                 | BOOKED                                 | PASS
+A4   | same doctor, same time                               | rejected: already booked               | rejected: already booked               | PASS
+A5   | same patient, overlapping time, other doctor         | rejected: already has an appointment   | rejected: already has an appointment   | PASS
+A6   | next slot starts when the first one ends             | BOOKED                                 | BOOKED                                 | PASS
+A7   | last slot of the day                                 | BOOKED                                 | BOOKED                                 | PASS
+A8   | slot at closing time                                 | rejected: no slot starting at          | rejected: no slot starting at          | PASS
+A9   | time between two slots                               | rejected: no slot starting at          | rejected: no slot starting at          | PASS
+A10  | slot inside lunch                                    | rejected: no slot starting at          | rejected: no slot starting at          | PASS
+A11  | yesterday                                            | rejected: in the past                  | rejected: in the past                  | PASS
+A12  | next free slot skips booked ones                     | 2027-01-04T09:30                       | 2027-01-04T09:30                       | PASS
+A13  | fully booked day                                     | null                                   | null                                   | PASS
+A14  | cancelled slot is free again                         | 2027-01-04T09:00                       | 2027-01-04T09:00                       | PASS
+A15  | cancelling twice                                     | rejected: cannot become CANCELLED      | rejected: cannot become CANCELLED      | PASS
+Q1   | empty queue                                          | null                                   | null                                   | PASS
+Q2   | second token while still waiting                     | rejected: already waiting              | rejected: already waiting              | PASS
+Q3   | check-in repeated                                    | rejected: cannot become ARRIVED        | rejected: cannot become ARRIVED        | PASS
+Q4   | appointment patient asks for a walk-in token         | rejected: must check in                | rejected: must check in                | PASS
+Q5   | check-in on the wrong day                            | rejected: not today                    | rejected: not today                    | PASS
+Q6   | emergency, seniors in token order, booked, walk-in   | P4 P3 P5 P2 P1                         | P4 P3 P5 P2 P1                         | PASS
+Q7   | served appointment is completed                      | COMPLETED                              | COMPLETED                              | PASS
+Q8   | second branch has its own numbering                  | AVD-001                                | AVD-001                                | PASS
+Q9   | leaving the queue cancels the appointment            | CANCELLED                              | CANCELLED                              | PASS
+B1   | bill before consultation                             | rejected: has not been served          | rejected: has not been served          | PASS
+B2   | standard fee                                         | 250.00                                 | 250.00                                 | PASS
+B3   | second bill for the same visit                       | rejected: already billed               | rejected: already billed               | PASS
+B4   | senior: 80% of 99.99 = 79.992, rounded               | 79.99                                  | 79.99                                  | PASS
+B5   | emergency surcharge, senior or not                   | 450.00                                 | 450.00                                 | PASS
+B6   | zero fee is allowed and already settled              | PAID                                   | PAID                                   | PASS
+B7   | part payment                                         | PARTIAL                                | PARTIAL                                | PASS
+B8   | paying 0.01 more than the amount due                 | rejected: amount due is 150.00         | rejected: amount due is 150.00         | PASS
+B9   | paying zero                                          | rejected: amount due is 150.00         | rejected: amount due is 150.00         | PASS
+B10  | paying the exact amount due                          | PAID                                   | PAID                                   | PASS
+CoreTest: 45 passed, 0 failed

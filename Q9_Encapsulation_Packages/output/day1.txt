@@ -1,0 +1,89 @@
+# Doctors: id, name, specialisation, fee, start, end, slot minutes
+> DOCTOR,D01,Dr. Anitha,General,250.00,09:00,12:00,15
+  added D01 Dr. Anitha (General), 12 slots
+> DOCTOR,D02,Dr. Vikram,Paediatrics,300.00,10:00,11:00,30
+  added D02 Dr. Vikram (Paediatrics), 2 slots
+
+# Registration
+> PATIENT,WALKIN,P101,Meena Sundaram,34,9000000001
+  registered P101 Meena Sundaram (Walk-in, 34)
+> PATIENT,APPOINTMENT,P102,Kasim Rahman,67,9000000002
+  registered P102 Kasim Rahman (Appointment, 67)
+> PATIENT,APPOINTMENT,P103,Divya Prakash,29,9000000003
+  registered P103 Divya Prakash (Appointment, 29)
+> PATIENT,EMERGENCY,P104,Ravi Shankar,52,9000000004,3
+  registered P104 Ravi Shankar (Emergency, 52)
+> PATIENT,WALKIN,P105,Lakshmi Narayanan,71,9000000005
+  registered P105 Lakshmi Narayanan (Walk-in, 71)
+> PATIENT,WALKIN,P105,Joseph Raj,45,9000000006
+  REJECTED: Patient ID P105 is already registered
+> PATIENT,WALKIN,,Joseph Raj,45,9000000006
+  REJECTED: Patient ID is blank
+> PATIENT,WALKIN,P106,Joseph Raj,150,9000000006
+  REJECTED: Age 150 is outside 0-120
+
+# Appointments
+> BOOK,P102,D01,2027-01-04T09:30
+  Appointment 1: Kasim Rahman with Dr. Anitha at 2027-01-04T09:30 BOOKED
+> BOOK,P103,D01,2027-01-04T09:30
+  REJECTED: Dr. Anitha is already booked at 2027-01-04T09:30
+> BOOKNEXT,P103,D01,2027-01-04T09:30
+  Appointment 2: Divya Prakash with Dr. Anitha at 2027-01-04T09:45 BOOKED
+> BOOK,P103,D02,2027-01-04T10:00
+  Appointment 3: Divya Prakash with Dr. Vikram at 2027-01-04T10:00 BOOKED
+> BOOKNEXT,P102,D02,2027-01-04T10:00
+  Appointment 4: Kasim Rahman with Dr. Vikram at 2027-01-04T10:30 BOOKED
+> BOOKNEXT,P102,D02,2027-01-04T10:00
+  no slot available: try another day or doctor
+> CANCEL,3
+  appointment 3 cancelled
+
+# Queue for Dr. Anitha
+> TOKEN,P101,D01
+  token TBM-001 P101 Meena Sundaram (Walk-in, 34) for Dr. Anitha, priority 0
+> CHECKIN,2
+  token TBM-002 P103 Divya Prakash (Appointment, 29) for Dr. Anitha, priority 10
+> TOKEN,P105,D01
+  token TBM-003 P105 Lakshmi Narayanan (Walk-in, 71) for Dr. Anitha, priority 20
+> CHECKIN,1
+  token TBM-004 P102 Kasim Rahman (Appointment, 67) for Dr. Anitha, priority 30
+> TOKEN,P104,D01
+  token TBM-005 P104 Ravi Shankar (Emergency, 52) for Dr. Anitha, priority 130
+> BILL,1
+  REJECTED: Token TBM-001 has not been served
+> NEXT,D01
+  call token TBM-005 P104 Ravi Shankar (Emergency, 52) for Dr. Anitha, priority 130
+> NEXT,D01
+  call token TBM-004 P102 Kasim Rahman (Appointment, 67) for Dr. Anitha, priority 30
+> NEXT,D01
+  call token TBM-003 P105 Lakshmi Narayanan (Walk-in, 71) for Dr. Anitha, priority 20
+> LEAVE,2
+  token 2 removed from the queue
+> NEXT,D01
+  call token TBM-001 P101 Meena Sundaram (Walk-in, 34) for Dr. Anitha, priority 0
+> NEXT,D01
+  nobody is waiting
+
+# Billing
+> BILL,5
+  Bill 1 TBM-005 Ravi Shankar: 450.00 (emergency +200), due 450.00, PENDING
+> BILL,4
+  Bill 2 TBM-004 Kasim Rahman: 200.00 (senior 20% off), due 200.00, PENDING
+> BILL,3
+  Bill 3 TBM-003 Lakshmi Narayanan: 200.00 (senior 20% off), due 200.00, PENDING
+> BILL,1
+  Bill 4 TBM-001 Meena Sundaram: 250.00 (standard), due 250.00, PENDING
+> PAY,1,450.00
+  Bill 1 TBM-005 Ravi Shankar: 450.00 (emergency +200), due 0.00, PAID
+> PAY,2,100.00
+  Bill 2 TBM-004 Kasim Rahman: 200.00 (senior 20% off), due 100.00, PARTIAL
+> PAY,2,150.00
+  REJECTED: Payment 150.00 rejected, amount due is 100.00
+> PAY,3,200.00
+  Bill 3 TBM-003 Lakshmi Narayanan: 200.00 (senior 20% off), due 0.00, PAID
+> SUMMARY
+  Daily summary 2027-01-04
+  Registered   : 5 {Appointment=2, Emergency=1, Walk-in=2}
+  Appointments : 4 booked, 2 cancelled
+  Tokens       : 4 served, 0 waiting, 1 left
+  Billing      : 4 bills, billed 1100.00, collected 750.00, outstanding 350.00
