@@ -1,0 +1,15 @@
+P101 Meena Sundaram, age 34, phone 9000000001
+P102 Kasim Rahman, age 67, phone not given
+P103 Ravi Shankar, age 52, phone not given, severity 3
+D01 Dr. Anitha (General), fee 250.00
+Meena Sundaram with D03 Dr. Susan (Cardiology), fee 600.00 at 2027-01-04T09:30
+Bill 1 for Meena Sundaram: amount 600.00, due 200.00
+
+Attempts to create or reach an invalid state:
+blank ID           rejected: Patient ID is blank
+age 121            rejected: Age 121 is outside 0-120
+severity 4         rejected: Severity 4 is outside 1-3
+negative fee       rejected: Fee -1 is not allowed
+no doctor          rejected: Appointment needs a patient, a doctor and a time
+paying 300 of 200  rejected: Payment 300.00 rejected, amount due is 200.00
+After the rejected payment: Bill 1 for Meena Sundaram: amount 600.00, due 200.00
