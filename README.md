@@ -1,4 +1,6 @@
-# Community Health-Centre Appointment and Queue Management System
+# Programming in Java
+
+Core Java and object-oriented programming, worked out through one project: an appointment and queue system for a community health centre.
 
 | | |
 |---|---|
@@ -6,31 +8,91 @@
 | Register number | 192365040 |
 | Course | CSA09 Programming in Java |
 | Work | Assignment 1, CO1 |
-| Java version | Developed on OpenJDK 21. Compiles for Java 11 and above. No external libraries |
+| Java version | Developed on OpenJDK 21, compiles for Java 11 and above |
+| Libraries | Java standard library only |
 
-## Assignment document
+**Assignment document:** [PDF](Assignment1_Report_192365040.pdf) | [Word](Assignment1_Report_192365040.docx)
 
-- [Assignment1_Report_192365040.docx](Assignment1_Report_192365040.docx) (Word)
-- [Assignment1_Report_192365040.pdf](Assignment1_Report_192365040.pdf) (opens in the browser)
+## Java concepts and where they are used
 
-## Folders and results
+| Java concept | Where to look |
+|---|---|
+| Data types, `BigDecimal`, `LocalDateTime`, `enum` | [Q2 DataRepresentation.java](Q2_Data_Representation/DataRepresentation.java) |
+| Jagged arrays | [Q2 DataRepresentation.java](Q2_Data_Representation/DataRepresentation.java) |
+| `if`, `switch`, `for`, `break`, `continue`, `return` | [Q3 SlotAndQueue.java](Q3_Decision_Iteration/SlotAndQueue.java) |
+| Classes, objects, constructor overloading, `this`, `super` | [Q4 ClassesDemo.java](Q4_Classes_Constructors/ClassesDemo.java) |
+| `static` members, references, garbage collection | [Q5 StaticDemo.java](Q5_Static_LifeCycle/StaticDemo.java) |
+| Inheritance and constructor order | [Q6 HierarchyDemo.java](Q6_Inheritance/HierarchyDemo.java) |
+| Overriding, overloading, polymorphism, `equals`, `hashCode` | [Q7 PolymorphismDemo.java](Q7_Polymorphism/PolymorphismDemo.java) |
+| Abstract classes, interfaces, `default` and `static` interface methods | [Q8 InterfacesDemo.java](Q8_Abstraction_Interfaces/InterfacesDemo.java) |
+| Packages, access modifiers, encapsulation | [Q9 source](Q9_Encapsulation_Packages/src/healthcentre) |
+| Exceptions, collections, the complete application | [Q10 source](Q10_Integrated_System/src/healthcentre) |
 
-| Folder | Contents | Result |
+## Java in this project
+
+**Encapsulation.** The field is private and the only way to change it is a method that checks the value first.
+
+```java
+public final void setAge(int age) {
+    this.age = Validate.range(age, 0, 120, "Age");
+}
+```
+
+**Inheritance and overriding.** A booked patient keeps the general rule and adds 10 points to it.
+
+```java
+public class AppointmentPatient extends Patient {
+    @Override public int calculatePriority() { return super.calculatePriority() + BOOKING_POINTS; }
+}
+```
+
+**Polymorphism.** One loop works for every kind of patient. Java picks the right `calculateFee` while the program runs.
+
+```java
+Patient[] today = {
+    new WalkInPatient("P101", 34),
+    new AppointmentPatient("P102", 67),
+    new EmergencyPatient("P103", 70)
+};
+for (Patient p : today) {
+    System.out.println(p + ": fee " + p.calculateFee(base)
+            + ", fee with lab charge " + p.calculateFee(base, lab));
+}
+```
+
+**Interfaces.** A new fee rule is a new class. The billing code that chooses a rule does not change.
+
+```java
+public interface FeePolicy {
+    String getName();
+    boolean appliesTo(Patient patient);
+    BigDecimal feeFor(BigDecimal consultationFee);
+}
+```
+
+**Two Java traps, shown by the Q2 program**
+
+| Trap | Result | Fix |
 |---|---|---|
-| `Q1_Problem_Analysis` | Classes, business rules, assumptions | 5 entities, 6 rules, 5 assumptions |
-| `Q2_Data_Representation` | Data types, jagged arrays, validation | 2 of 8 rows accepted. `double` total is wrong, `int` token overflows |
-| `Q3_Decision_Iteration` | Pseudocode and its Java version | 8 slot cases, 8 patients called in the right order |
-| `Q4_Classes_Constructors` | Patient, Doctor, Appointment, Bill | 6 invalid states rejected |
-| `Q5_Static_LifeCycle` | Static members, garbage collection | One static counter mixes two branches. One object per branch fixes it |
-| `Q6_Inheritance` | Patient hierarchy and UML | The parent constructor runs first |
-| `Q7_Polymorphism` | Overriding, overloading, `equals`, `hashCode` | Fee depends on the object, not on the variable type |
-| `Q8_Abstraction_Interfaces` | One abstract class, three interfaces | Patient implements two interfaces |
-| `Q9_Encapsulation_Packages` | model, service and app packages | 45 of 45 tests pass |
-| `Q10_Integrated_System` | Q9 plus tele-consultation and subsidised fee | The same 45 tests and 24 new ones pass |
+| Adding 250.10 a thousand times with `double` | 250100.00000000402 | `BigDecimal` gives 250100.00 |
+| `20270104 * 1000 + 7` stored in an `int` | -1204732473 | `long` gives 20270104007 |
 
-## How to run
+## Package structure (Q9 and Q10)
 
-**Q2 to Q8.** Go into the folder, compile, and run the class that has `main`:
+```
+healthcentre
+├── model      Patient, Doctor, Appointment, Token, Bill
+├── service    booking, queue, billing, fee policies, daily summary
+└── app        HealthCentreApp (main), CommandRunner
+```
+
+`app` uses `service` and `model`, `service` uses `model`, and `model` uses neither.
+
+## Compile and run
+
+Install JDK 11 or above and check it with `java -version`.
+
+**Q2 to Q8:** go into the folder, compile, and run the class that has `main`.
 
 ```
 cd Q2_Data_Representation
@@ -38,19 +100,9 @@ javac -d out *.java
 java -cp out DataRepresentation
 ```
 
-| Folder | Main class |
-|---|---|
-| Q2 | `DataRepresentation` |
-| Q3 | `SlotAndQueue` |
-| Q4 | `ClassesDemo` |
-| Q5 | `StaticDemo` |
-| Q6 | `HierarchyDemo` |
-| Q7 | `PolymorphismDemo` |
-| Q8 | `InterfacesDemo` |
+Main classes: Q2 `DataRepresentation`, Q3 `SlotAndQueue`, Q4 `ClassesDemo`, Q5 `StaticDemo`, Q6 `HierarchyDemo`, Q7 `PolymorphismDemo`, Q8 `InterfacesDemo`.
 
-The expected output is in `output.txt` in each folder.
-
-**Q9 and Q10.** These commands work on Windows, Linux and macOS:
+**Q10, the complete application:**
 
 ```
 cd Q10_Integrated_System
@@ -61,24 +113,21 @@ java -cp out healthcentre.test.CoreTest
 java -cp out healthcentre.test.ExtensionTest
 ```
 
-Leave out the file name to type commands at the keyboard. An empty line ends the program.
-On Linux or macOS, `./run.sh` does all of this and also compares Q10 with Q9.
+Q9 is compiled in the same way and has `input/day1.txt` and `CoreTest`. The files in `input/` show every command the application accepts. Leave out the file name to type commands at the keyboard.
 
-## Commands
+## Result for each question
 
-| Command | Example |
+| Question | Result |
 |---|---|
-| Add a doctor | `DOCTOR,D01,Dr. Anitha,General,250.00,09:00,12:00,15` |
-| Register a patient | `PATIENT,WALKIN,P101,Meena Sundaram,34,9000000001` |
-| | `PATIENT,APPOINTMENT,P102,Kasim Rahman,67,9000000002` |
-| | `PATIENT,EMERGENCY,P104,Ravi Shankar,52,9000000004,3` |
-| Book a time, or the next free slot | `BOOK,P102,D01,2027-01-04T09:30` or `BOOKNEXT,...` |
-| Cancel a booking | `CANCEL,1` |
-| Give a token | `TOKEN,P101,D01` (walk-in, emergency) or `CHECKIN,1` (booking number) |
-| Call the next patient, or remove one | `NEXT,D01` or `LEAVE,2` |
-| Bill a token and take a payment | `BILL,1` and `PAY,1,250.00` |
-| Tele-consultation (Q10) | `BOOKTELE,P201,D01,2027-01-04T09:00,https://meet.example/p201`, `TELEDONE,1`, `BILLTELE,1` |
-| Subsidy card (Q10) | `SUBSIDY,P202,SUB100202` |
-| Daily summary | `SUMMARY` |
+| [Q1](Q1_Problem_Analysis/analysis.md) Problem analysis | 5 entities, 6 business rules, 5 assumptions |
+| Q2 Data types and arrays | 2 of 8 input rows accepted, 6 rejected with a reason |
+| Q3 Decisions and loops | 8 slot cases run, 8 patients called in priority order |
+| Q4 Classes and constructors | 6 invalid states rejected |
+| Q5 Static members | One static counter mixes two branches, one counter object per branch fixes it |
+| Q6 Inheritance | The parent constructor runs before the child constructor |
+| Q7 Polymorphism | The fee depends on the object, not on the variable type |
+| Q8 Interfaces | `Patient` implements two interfaces |
+| Q9 Packages and encapsulation | 45 of 45 tests pass |
+| Q10 Integrated system | The same 45 tests and 24 new ones pass |
 
 All patients, doctors, phone numbers and fees are made up for testing.
