@@ -1,0 +1,18 @@
+digraph G { graph [fontname="Helvetica", rankdir=BT, nodesep=0.35, ranksep=0.55, dpi=200]; node [shape=box, fontname="Helvetica", fontsize=10, style=filled, fillcolor=white]; edge [fontname="Helvetica", fontsize=9]; rankdir=TB; nodesep=0.22; ranksep=0.55;
+subgraph cluster_a { label="app"; labeljust=l; color=gray60; fontsize=11; CommandRunner [fillcolor="#FFF2CC"]; }
+subgraph cluster_s { label="service"; labeljust=l; color=gray60; fontsize=11;
+ AppointmentService [fillcolor="#FFF2CC"]; QueueService [fillcolor="#FFF2CC"]; BillingService [fillcolor="#FFF2CC"]; DailySummary [fillcolor="#FFF2CC"];
+ RegistrationService; TokenCounter;
+ FeePolicy [label="<<interface>>\nFeePolicy"]; StandardFeePolicy; SeniorFeePolicy; EmergencyFeePolicy;
+ SubsidisedFeePolicy [fillcolor="#D5E8D4"]; SubsidyRegister [fillcolor="#D5E8D4"]; }
+subgraph cluster_m { label="model"; labeljust=r; color=gray60; fontsize=11;
+ Patient [label="<<abstract>>\nPatient"]; WalkInPatient; AppointmentPatient; EmergencyPatient; Doctor; Appointment [fillcolor="#FFF2CC"]; TeleAppointment [fillcolor="#D5E8D4"]; Token; Bill; }
+Patient -> WalkInPatient [dir=back, arrowtail=empty]; Patient -> AppointmentPatient [dir=back, arrowtail=empty]; Patient -> EmergencyPatient [dir=back, arrowtail=empty];
+Appointment -> TeleAppointment [dir=back, arrowtail=empty];
+FeePolicy -> StandardFeePolicy [dir=back, arrowtail=empty, style=dashed]; FeePolicy -> SeniorFeePolicy [dir=back, arrowtail=empty, style=dashed]; FeePolicy -> EmergencyFeePolicy [dir=back, arrowtail=empty, style=dashed]; FeePolicy -> SubsidisedFeePolicy [dir=back, arrowtail=empty, style=dashed];
+SubsidisedFeePolicy -> SubsidyRegister [arrowhead=vee];
+BillingService -> FeePolicy [arrowhead=vee, dir=forward, label="1..*"];
+BillingService -> Bill [arrowhead=vee]; QueueService -> Token [arrowhead=vee]; QueueService -> TokenCounter [arrowhead=vee]; AppointmentService -> Appointment [arrowhead=vee]; RegistrationService -> Patient [arrowhead=vee]; RegistrationService -> Doctor [arrowhead=vee];
+Appointment -> AppointmentPatient [arrowhead=vee]; Appointment -> Doctor [arrowhead=vee]; Token -> Patient [arrowhead=vee]; Bill -> Patient [arrowhead=vee];
+CommandRunner -> AppointmentService [arrowhead=vee]; CommandRunner -> QueueService [arrowhead=vee]; CommandRunner -> BillingService [arrowhead=vee]; CommandRunner -> RegistrationService [arrowhead=vee]; CommandRunner -> DailySummary [arrowhead=vee];
+}
