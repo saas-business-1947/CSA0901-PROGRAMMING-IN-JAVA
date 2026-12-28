@@ -1,0 +1,20 @@
+--- Class-level count ---
+before: 0
+after two registrations: 2
+
+--- Two branches, one static counter ---
+Tambaram gets 1, Avadi gets 2
+Tambaram gets 3, Avadi gets 4
+Tambaram gets 5, Avadi gets 6
+
+--- Two branches, one counter object each ---
+Tambaram gets TBM-001, Avadi gets AVD-001
+Tambaram gets TBM-002, Avadi gets AVD-002
+Tambaram gets TBM-003, Avadi gets AVD-003
+
+--- References and lifetime ---
+alias == first: true
+first = null, alias still set : reachable (Meena)
+alias = null as well         : collected
+registered count is still    : 2
+second is still reachable    : Kasim
