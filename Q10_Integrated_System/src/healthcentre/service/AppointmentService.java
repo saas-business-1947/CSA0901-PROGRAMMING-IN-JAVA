@@ -3,6 +3,7 @@ package healthcentre.service;
 import healthcentre.model.Appointment;
 import healthcentre.model.AppointmentPatient;
 import healthcentre.model.Doctor;
+import healthcentre.model.TeleAppointment;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -22,6 +23,14 @@ public class AppointmentService {
     public Appointment book(AppointmentPatient patient, Doctor doctor, LocalDateTime start) {
         checkBookable(patient, doctor, start);
         Appointment appointment = new Appointment(appointments.size() + 1, patient, doctor, start);
+        appointments.add(appointment);
+        return appointment;
+    }
+
+    public TeleAppointment bookTele(AppointmentPatient patient, Doctor doctor, LocalDateTime start, String callLink) {
+        checkBookable(patient, doctor, start);
+        TeleAppointment appointment =
+                new TeleAppointment(appointments.size() + 1, patient, doctor, start, callLink);
         appointments.add(appointment);
         return appointment;
     }

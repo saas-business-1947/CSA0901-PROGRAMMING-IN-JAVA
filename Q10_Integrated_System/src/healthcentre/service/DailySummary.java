@@ -31,23 +31,32 @@ public class DailySummary {
             byCategory.merge(p.getCategory(), 1, Integer::sum);
         }
         int cancelled = 0;
+        int tele = 0;
         for (Appointment a : appointments.getAppointments()) {
             if (a.getStatus() == AppointmentStatus.CANCELLED) {
                 cancelled++;
             }
+            if (!a.isInPerson()) {
+                tele++;
+            }
         }
         BigDecimal billed = BigDecimal.ZERO;
         BigDecimal collected = BigDecimal.ZERO;
+        int subsidised = 0;
         for (Bill b : billing.getBills()) {
             billed = billed.add(b.getAmount());
             collected = collected.add(b.getPaid());
+            if (b.getPolicyName().equals(SubsidisedFeePolicy.NAME)) {
+                subsidised++;
+            }
         }
         return "Daily summary " + day + "\n"
                 + "  Registered   : " + registration.getPatients().size() + " " + byCategory + "\n"
-                + "  Appointments : " + appointments.getAppointments().size() + " booked, " + cancelled + " cancelled\n"
+                + "  Appointments : " + appointments.getAppointments().size() + " booked (" + tele + " tele), "
+                + cancelled + " cancelled\n"
                 + "  Tokens       : " + queue.count(TokenStatus.SERVED) + " served, "
                 + queue.count(TokenStatus.WAITING) + " waiting, " + queue.count(TokenStatus.LEFT) + " left\n"
-                + "  Billing      : " + billing.getBills().size() + " bills, billed " + billed
+                + "  Billing      : " + billing.getBills().size() + " bills (" + subsidised + " subsidised), billed " + billed
                 + ", collected " + collected + ", outstanding " + billed.subtract(collected);
     }
 }

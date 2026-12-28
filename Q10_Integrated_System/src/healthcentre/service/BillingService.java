@@ -1,5 +1,7 @@
 package healthcentre.service;
 
+import healthcentre.model.Appointment;
+import healthcentre.model.AppointmentStatus;
 import healthcentre.model.Bill;
 import healthcentre.model.Doctor;
 import healthcentre.model.Patient;
@@ -23,6 +25,17 @@ public class BillingService {
             throw new IllegalStateException("Token " + token.getLabel() + " has not been served");
         }
         return createBill(token.getLabel(), token.getPatient(), token.getDoctor());
+    }
+
+    /** For tele-consultations, which have no token. In-person visits are billed by token. */
+    public Bill createBill(Appointment appointment) {
+        if (appointment.isInPerson()) {
+            throw new IllegalStateException("Appointment " + appointment.getNumber() + " must be billed by token");
+        }
+        if (appointment.getStatus() != AppointmentStatus.COMPLETED) {
+            throw new IllegalStateException("Appointment " + appointment.getNumber() + " is not completed");
+        }
+        return createBill("TELE-" + appointment.getNumber(), appointment.getPatient(), appointment.getDoctor());
     }
 
     private Bill createBill(String visit, Patient patient, Doctor doctor) {

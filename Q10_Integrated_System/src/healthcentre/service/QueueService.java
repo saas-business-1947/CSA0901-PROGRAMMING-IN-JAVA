@@ -36,6 +36,10 @@ public class QueueService {
 
     /** Token for a patient who has arrived for a booked appointment. */
     public Token checkIn(Appointment appointment) {
+        if (!appointment.isInPerson()) {
+            throw new IllegalStateException("Appointment " + appointment.getNumber()
+                    + " is a tele-consultation, no token needed");
+        }
         if (!appointment.getStart().toLocalDate().equals(today)) {
             throw new IllegalStateException("Appointment " + appointment.getNumber() + " is on "
                     + appointment.getStart().toLocalDate() + ", not today");

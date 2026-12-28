@@ -1,5 +1,6 @@
 package healthcentre.app;
 
+import healthcentre.model.Appointment;
 import healthcentre.model.AppointmentPatient;
 import healthcentre.model.Bill;
 import healthcentre.model.Doctor;
@@ -15,6 +16,8 @@ import healthcentre.service.QueueService;
 import healthcentre.service.RegistrationService;
 import healthcentre.service.SeniorFeePolicy;
 import healthcentre.service.StandardFeePolicy;
+import healthcentre.service.SubsidisedFeePolicy;
+import healthcentre.service.SubsidyRegister;
 import healthcentre.service.TokenCounter;
 
 import java.math.BigDecimal;
@@ -31,13 +34,15 @@ class CommandRunner {
     private final AppointmentService appointments;
     private final QueueService queue;
     private final BillingService billing;
+    private final SubsidyRegister subsidies = new SubsidyRegister();
 
     CommandRunner(LocalDate today, String branchCode) {
         this.today = today;
         this.appointments = new AppointmentService(today);
         this.queue = new QueueService(today, new TokenCounter(branchCode));
         this.billing = new BillingService(Arrays.asList(
-                new EmergencyFeePolicy(), new SeniorFeePolicy(), new StandardFeePolicy()));
+                new SubsidisedFeePolicy(subsidies), new EmergencyFeePolicy(), new SeniorFeePolicy(),
+                new StandardFeePolicy()));
     }
 
     String run(String line) {
@@ -78,6 +83,21 @@ class CommandRunner {
                     return "no slot available: try another day or doctor";
                 }
                 return appointments.book(bookingPatient(f[1]), registration.findDoctor(f[2]), slot).toString();
+            case "BOOKTELE":
+                return appointments.bookTele(bookingPatient(f[1]), registration.findDoctor(f[2]),
+                        LocalDateTime.parse(f[3]), f[4]).toString();
+            case "TELEDONE":
+                Appointment call = appointments.find(Integer.parseInt(f[1]));
+                if (call.isInPerson()) {
+                    return "REJECTED: appointment " + f[1] + " is in person, use NEXT";
+                }
+                call.complete();
+                return call.toString();
+            case "BILLTELE":
+                return billing.createBill(appointments.find(Integer.parseInt(f[1]))).toString();
+            case "SUBSIDY":
+                subsidies.grant(registration.findPatient(f[1]), f[2]);
+                return "subsidy card " + f[2] + " recorded for " + registration.findPatient(f[1]).getName();
             case "CANCEL":
                 appointments.find(Integer.parseInt(f[1])).cancel();
                 return "appointment " + f[1] + " cancelled";

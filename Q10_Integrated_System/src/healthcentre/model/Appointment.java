@@ -23,12 +23,17 @@ public class Appointment {
     public LocalDateTime getEnd() { return start.plusMinutes(doctor.getSlotMinutes()); }
     public AppointmentStatus getStatus() { return status; }
 
+    /** In-person patients check in at the desk and wait for a token. */
+    public boolean isInPerson() { return true; }
+
     public boolean overlaps(LocalDateTime from, LocalDateTime to) {
         return status != AppointmentStatus.CANCELLED && from.isBefore(getEnd()) && to.isAfter(start);
     }
 
     public void markArrived() { move(AppointmentStatus.BOOKED, AppointmentStatus.ARRIVED); }
-    public void complete() { move(AppointmentStatus.ARRIVED, AppointmentStatus.COMPLETED); }
+    public void complete() {
+        move(isInPerson() ? AppointmentStatus.ARRIVED : AppointmentStatus.BOOKED, AppointmentStatus.COMPLETED);
+    }
     /** The patient checked in but went away before being called. */
     public void abandon() { move(AppointmentStatus.ARRIVED, AppointmentStatus.CANCELLED); }
     public void cancel() { move(AppointmentStatus.BOOKED, AppointmentStatus.CANCELLED); }
