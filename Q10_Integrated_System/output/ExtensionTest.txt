@@ -1,0 +1,25 @@
+T1   | tele-consultation booked                             | BOOKED                                 | BOOKED                                 | PASS
+T2   | in-person booking on the same slot                   | rejected: already booked               | rejected: already booked               | PASS
+T3   | patient in person elsewhere at that time             | rejected: already has an appointment   | rejected: already has an appointment   | PASS
+T4   | next free slot skips the tele booking                | 2027-01-04T09:15                       | 2027-01-04T09:15                       | PASS
+T5   | blank call link                                      | rejected: Call link is blank           | rejected: Call link is blank           | PASS
+T6   | call link without https                              | rejected: must start with https        | rejected: must start with https        | PASS
+T7   | failed bookings leave the slot free                  | 2027-01-04T09:15                       | 2027-01-04T09:15                       | PASS
+T8   | tele patient asks for a token                        | rejected: no token needed              | rejected: no token needed              | PASS
+T9   | bill before the call is completed                    | rejected: is not completed             | rejected: is not completed             | PASS
+T10  | completed call billed at the doctor's fee            | 250.00                                 | 250.00                                 | PASS
+T11  | same call billed twice                               | rejected: already billed               | rejected: already billed               | PASS
+T12  | in-person appointment billed as tele                 | rejected: must be billed by token      | rejected: must be billed by token      | PASS
+T13  | in-person appointment completed without arrival      | rejected: cannot become COMPLETED      | rejected: cannot become COMPLETED      | PASS
+T14  | completing a cancelled call                          | rejected: cannot become COMPLETED      | rejected: cannot become COMPLETED      | PASS
+S1   | card with 5 digits                                   | rejected: is not SUB followed by 6 digits | rejected: is not SUB followed by 6 digits | PASS
+S2   | not eligible after the rejected card                 | false                                  | false                                  | PASS
+S3   | same card for a second patient                       | rejected: belongs to another patient   | rejected: belongs to another patient   | PASS
+S4   | half of 250.00                                       | 125.00                                 | 125.00                                 | PASS
+S5   | half of 99.99 = 49.995, rounded half up              | 50.00                                  | 50.00                                  | PASS
+S6   | senior with a card: subsidy only, no stacking        | 125.00                                 | 125.00                                 | PASS
+S7   | emergency with a card: no surcharge                  | 125.00                                 | 125.00                                 | PASS
+S8   | bill already issued keeps its amount                 | 125.00                                 | 125.00                                 | PASS
+S9   | next bill after withdrawal is standard               | 250.00                                 | 250.00                                 | PASS
+S10  | both new features together                           | 125.00                                 | 125.00                                 | PASS
+ExtensionTest: 24 passed, 0 failed

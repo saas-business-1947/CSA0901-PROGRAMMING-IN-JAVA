@@ -1,0 +1,8 @@
+87c87
+<   Appointments : 4 booked, 2 cancelled
+---
+>   Appointments : 4 booked (0 tele), 2 cancelled
+89c89
+<   Billing      : 4 bills, billed 1100.00, collected 750.00, outstanding 350.00
+---
+>   Billing      : 4 bills (0 subsidised), billed 1100.00, collected 750.00, outstanding 350.00

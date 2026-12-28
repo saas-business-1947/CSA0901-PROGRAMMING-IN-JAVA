@@ -1,0 +1,23 @@
+# Run on the original Q9 system: can a tele-consultation be recorded as an ordinary booking?
+> DOCTOR,D01,Dr. Anitha,General,250.00,09:00,12:00,15
+  added D01 Dr. Anitha (General), 12 slots
+> PATIENT,APPOINTMENT,P201,Sahana Murthy,38,9000000011
+  registered P201 Sahana Murthy (Appointment, 38)
+> PATIENT,WALKIN,P203,Selvi Kannan,47,9000000013
+  registered P203 Selvi Kannan (Walk-in, 47)
+> BOOKTELE,P201,D01,2027-01-04T09:00,https://meet.example/p201
+  REJECTED: unknown command BOOKTELE
+> BOOK,P201,D01,2027-01-04T09:00
+  Appointment 1: Sahana Murthy with Dr. Anitha at 2027-01-04T09:00 BOOKED
+> TOKEN,P203,D01
+  token TBM-001 P203 Selvi Kannan (Walk-in, 47) for Dr. Anitha, priority 0
+> CHECKIN,1
+  token TBM-002 P201 Sahana Murthy (Appointment, 38) for Dr. Anitha, priority 10
+> NEXT,D01
+  call token TBM-002 P201 Sahana Murthy (Appointment, 38) for Dr. Anitha, priority 10
+> SUMMARY
+  Daily summary 2027-01-04
+  Registered   : 2 {Appointment=1, Walk-in=1}
+  Appointments : 1 booked, 0 cancelled
+  Tokens       : 1 served, 1 waiting, 0 left
+  Billing      : 0 bills, billed 0, collected 0, outstanding 0

@@ -1,0 +1,10 @@
+# Run on the original Q9 system: can a tele-consultation be recorded as an ordinary booking?
+DOCTOR,D01,Dr. Anitha,General,250.00,09:00,12:00,15
+PATIENT,APPOINTMENT,P201,Sahana Murthy,38,9000000011
+PATIENT,WALKIN,P203,Selvi Kannan,47,9000000013
+BOOKTELE,P201,D01,2027-01-04T09:00,https://meet.example/p201
+BOOK,P201,D01,2027-01-04T09:00
+TOKEN,P203,D01
+CHECKIN,1
+NEXT,D01
+SUMMARY

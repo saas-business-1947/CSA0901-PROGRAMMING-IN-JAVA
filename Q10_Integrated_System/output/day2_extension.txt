@@ -1,0 +1,51 @@
+# Same centre with tele-consultation and subsidised fee
+> DOCTOR,D01,Dr. Anitha,General,250.00,09:00,12:00,15
+  added D01 Dr. Anitha (General), 12 slots
+> PATIENT,APPOINTMENT,P201,Sahana Murthy,38,9000000011
+  registered P201 Sahana Murthy (Appointment, 38)
+> PATIENT,APPOINTMENT,P202,George Mathew,66,9000000012
+  registered P202 George Mathew (Appointment, 66)
+> PATIENT,WALKIN,P203,Selvi Kannan,47,9000000013
+  registered P203 Selvi Kannan (Walk-in, 47)
+> SUBSIDY,P202,SUB100202
+  subsidy card SUB100202 recorded for George Mathew
+> SUBSIDY,P203,SUB100202
+  REJECTED: Subsidy card SUB100202 belongs to another patient
+> SUBSIDY,P203,SUB100203
+  subsidy card SUB100203 recorded for Selvi Kannan
+
+> BOOKTELE,P201,D01,2027-01-04T09:00,https://meet.example/p201
+  Tele-Appointment 1: Sahana Murthy with Dr. Anitha at 2027-01-04T09:00 BOOKED, https://meet.example/p201
+> BOOK,P202,D01,2027-01-04T09:00
+  REJECTED: Dr. Anitha is already booked at 2027-01-04T09:00
+> BOOKTELE,P202,D01,2027-01-04T09:15,https://meet.example/p202
+  Tele-Appointment 2: George Mathew with Dr. Anitha at 2027-01-04T09:15 BOOKED, https://meet.example/p202
+> CHECKIN,1
+  REJECTED: Appointment 1 is a tele-consultation, no token needed
+> TOKEN,P203,D01
+  token TBM-001 P203 Selvi Kannan (Walk-in, 47) for Dr. Anitha, priority 0
+> NEXT,D01
+  call token TBM-001 P203 Selvi Kannan (Walk-in, 47) for Dr. Anitha, priority 0
+> BILLTELE,1
+  REJECTED: Appointment 1 is not completed
+> TELEDONE,1
+  Tele-Appointment 1: Sahana Murthy with Dr. Anitha at 2027-01-04T09:00 COMPLETED, https://meet.example/p201
+> TELEDONE,2
+  Tele-Appointment 2: George Mathew with Dr. Anitha at 2027-01-04T09:15 COMPLETED, https://meet.example/p202
+
+> BILLTELE,1
+  Bill 1 TELE-1 Sahana Murthy: 250.00 (standard), due 250.00, PENDING
+> BILLTELE,2
+  Bill 2 TELE-2 George Mathew: 125.00 (subsidised 50%), due 125.00, PENDING
+> BILL,1
+  Bill 3 TBM-001 Selvi Kannan: 125.00 (subsidised 50%), due 125.00, PENDING
+> PAY,1,250.00
+  Bill 1 TELE-1 Sahana Murthy: 250.00 (standard), due 0.00, PAID
+> PAY,2,125.00
+  Bill 2 TELE-2 George Mathew: 125.00 (subsidised 50%), due 0.00, PAID
+> SUMMARY
+  Daily summary 2027-01-04
+  Registered   : 3 {Appointment=2, Walk-in=1}
+  Appointments : 2 booked (2 tele), 0 cancelled
+  Tokens       : 1 served, 0 waiting, 0 left
+  Billing      : 3 bills (2 subsidised), billed 500.00, collected 375.00, outstanding 125.00
