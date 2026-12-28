@@ -57,7 +57,9 @@ public class DataRepresentation {
     }
 
     static void showArrays() {
-        String[] doctors = {"D01 Dr. Anitha (General)", "D02 Dr. Vikram (Paediatrics)", "D03 Dr. Susan (Cardiology)"};
+        String[] doctors = {
+            "D01 Dr. Anitha (General)", "D02 Dr. Vikram (Paediatrics)", "D03 Dr. Susan (Cardiology)"
+        };
 
         // slots[d][s] holds a patient ID, or null when the slot is free.
         // Rows differ in length because the doctors work different hours.
